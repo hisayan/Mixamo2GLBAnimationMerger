@@ -12,10 +12,11 @@
     "build": "./scripts/convert_fbx_to_gltf.sh && node scripts/merge_animations.js"
   },
   "dependencies": {
-    "@gltf-transform/core": "^3.9.0",
-    "@gltf-transform/extensions": "^3.9.0",
-    "@gltf-transform/functions": "^3.9.0",
-    "three": "^0.170.0"
+    "@gltf-transform/core": "^4.4.0",
+    "@gltf-transform/extensions": "^4.4.0",
+    "@gltf-transform/functions": "^4.4.0",
+    "sharp": "^0.35.2",
+    "three": "^0.185.0"
   },
   "devDependencies": {
     "@cocos/fbx2gltf": "^1.0.8"

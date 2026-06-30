@@ -1,5 +1,6 @@
 import { NodeIO } from '@gltf-transform/core';
-import { dedup, unpartition, prune, reorder } from '@gltf-transform/functions';
+import { dedup, unpartition, prune, reorder, mergeDocuments, draco, textureCompress } from '@gltf-transform/functions';
+import sharp from 'sharp';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
@@ -84,7 +85,7 @@ async function mergeAnimations() {
         });
 
         // 4. Merge
-        baseDoc.merge(animDoc);
+        mergeDocuments(baseDoc, animDoc);
 
         // 5. Retarget Animation Tracks
         const mergedAnim = root.listAnimations().find(a => a.getName() === baseName);
@@ -137,7 +138,15 @@ async function mergeAnimations() {
     await baseDoc.transform(
         unpartition(),
         prune(),
-        dedup()
+        dedup(),
+        // Compress mesh geometry with Draco.
+        draco(),
+        // Convert textures to WebP (Requires glTF Transform v3 and Node.js).
+        textureCompress({
+            encoder: sharp,
+            targetFormat: 'webp',
+            resize: [1024, 2024],
+        }),
     );
 
     // Verify cleanup
